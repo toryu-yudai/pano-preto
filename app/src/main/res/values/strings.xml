@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pano Preto</string>
+    <string name="accessibility_service_description">O Pano Preto lê a tela para detectar anúncios em outros apps, cobre a tela de preto, muta o áudio e toca no botão de fechar/pular quando ele aparece. Ele não lê senhas nem o conteúdo dos seus apps — só procura os controles do anúncio.</string>
+
+    <string name="subtitle">Pula anúncios de qualquer app — tela preta + mudo enquanto o anúncio toca.</string>
+    <string name="enable_label">Pano Preto ativo</string>
+    <string name="status_enabled">Ativo — vigiando anúncios nos apps monitorados.</string>
+    <string name="status_disabled">Desativado — ligue o interruptor para voltar a pular anúncios.</string>
+    <string name="status_no_accessibility">Serviço de acessibilidade desligado — toque no botão abaixo para ativar.</string>
+    <string name="status_no_overlay">Sem permissão de sobreposição — toque no botão abaixo para permitir a tela preta.</string>
+    <string name="btn_accessibility">Ativar serviço de acessibilidade</string>
+    <string name="btn_overlay">Permitir desenhar sobre outros apps</string>
+    <string name="stats_title">Estatísticas</string>
+    <string name="stats_text">Anúncios pulados: %1$d\nTempo economizado: %2$d min</string>
+    <string name="apps_title">Apps monitorados</string>
+    <string name="apps_hint">O Pano Preto só age nos apps marcados. Por padrão, todos os apps instalados são monitorados.</string>
+    <string name="teach_button">Ensinar</string>
+    <string name="teach_toast">Modo de ensino: abra o %1$s e toque no botão de fechar do anúncio quando ele aparecer.</string>
+    <string name="taught_toast">Botão aprendido para %1$s.</string>
+    <string name="how_title">Como funciona</string>
+    <string name="how_text">1. Quando um anúncio abre em outro app, a tela fica preta e o áudio é mutado.\n2. O app procura o botão de fechar/pular e toca nele sozinho.\n3. Em vídeo premiado, ele espera até o fim para não perder a recompensa.\n4. Se um botão não for reconhecido, toque em “Ensinar” no app e toque no botão quando o anúncio aparecer — o Pano Preto aprende.</string>
+</resources>
