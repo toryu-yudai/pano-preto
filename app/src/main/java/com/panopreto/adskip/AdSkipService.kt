@@ -128,8 +128,19 @@ class AdSkipService : AccessibilityService() {
         if (pkg == packageName) return
         if (!isMonitored(pkg)) return
 
-        val root = rootInActiveWindow
+        // Some ad SDKs render the ad in their own window, so the ad's nodes
+        // may not be in the active window's tree. Prefer a window whose root
+        // looks like an ad (root-only check, so the event's class name can't
+        // make every window match); fall back to the active window.
         val className = event.className
+        var root: AccessibilityNodeInfo? = rootInActiveWindow
+        for (window in windows) {
+            val windowRoot = window.root ?: continue
+            if (AdDetector.isAdWindow(windowRoot, null)) {
+                root = windowRoot
+                break
+            }
+        }
         val isAd = AdDetector.isAdWindow(root, className)
         if (!isAd) {
             if (session?.pkg == pkg) endSession(recordSkip = true)

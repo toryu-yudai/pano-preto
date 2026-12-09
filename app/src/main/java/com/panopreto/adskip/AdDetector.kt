@@ -47,9 +47,12 @@ object AdDetector {
         "patrocinado", "sponsored"
     )
 
+    // Narrow on purpose: bare "ganhe" / "coletar" / "claim" / "resgatar"
+    // appear in ordinary interstitial copy ("Ganhe prêmios!"), and a
+    // misclassified ad is never closed — the overlay would sit on it until
+    // the 120 s safety cap. Only standalone reward concepts count here.
     private val REWARD_WORDS = listOf(
-        "reward", "recompensa", "recompensado", "ganhe", "coletar",
-        "claim", "resgatar", "watch to earn"
+        "reward", "rewarded", "recompensa", "recompensado", "watch to earn"
     )
 
     private val CLAIM_WORDS = listOf(
@@ -173,9 +176,15 @@ object AdDetector {
         if (CLOSE_WORDS.any { text == it || desc == it }) score += 3
         if (viewId.contains("close") || viewId.contains("skip")) score += 2
         if (inCorner) score += 2
-        // Icon-only button: clickable, in a corner, small. This is the
-        // Litmatch ">>" case — no text, but still the close control.
-        if (score == 0 && node.isClickable && inCorner && isSmall(node, screenWidth, screenHeight)) {
+        // Icon-only button: clickable, in a top corner, small. This is the
+        // Litmatch ">>" case — no text, no description, but still the close
+        // control. Scored independently of the text checks: corner (2) +
+        // icon-only (1) = 3, so it reaches the candidate threshold on its
+        // own. (The old code gated this on score == 0, which could never
+        // fire in a corner because the corner bonus had already made the
+        // score 2.) A bottom install CTA ("Baixe") is never in a top
+        // corner, so it can pick up neither of these points.
+        if (node.isClickable && inCorner && isSmall(node, screenWidth, screenHeight)) {
             score += 1
         }
         // A text match far from any corner is probably body copy, not a button.
